@@ -1,8 +1,10 @@
 import AppKit
 import Carbon
+import OSLog
 
 @MainActor
 final class Hotkeys {
+    private static let log = Logger(subsystem: "de.mcvnet.bluebird.typeandspeak", category: "Hotkeys")
     private var handler: EventHandlerRef?
     private var references: [ShortcutAction: EventHotKeyRef] = [:]
     private let signature: OSType = 0x54595350
@@ -10,7 +12,7 @@ final class Hotkeys {
 
     init() {
         var type = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: OSType(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
+        let status = InstallEventHandler(GetApplicationEventTarget(), { _, event, context in
             guard let event, let context else { return OSStatus(eventNotHandledErr) }
             var id = EventHotKeyID()
             let status = GetEventParameter(event, EventParamName(kEventParamDirectObject),
@@ -23,10 +25,12 @@ final class Hotkeys {
                 guard id.signature == owner.signature, let shortcut = ShortcutAction(rawValue: id.id) else {
                     return OSStatus(eventNotHandledErr)
                 }
+                Hotkeys.log.notice("Received global shortcut \(shortcut.rawValue)")
                 owner.callback?(shortcut)
                 return noErr
             }
         }, 1, &type, Unmanaged.passUnretained(self).toOpaque(), &handler)
+        if status != noErr { Self.log.error("Installing the shortcut handler failed, OSStatus \(status)") }
     }
 
     func register(_ binding: KeyBinding?, for shortcut: ShortcutAction, fallback: KeyBinding? = nil) -> Bool {
@@ -35,11 +39,13 @@ final class Hotkeys {
         guard handler != nil else { return false }
         let id = EventHotKeyID(signature: signature, id: shortcut.rawValue)
         var ref: EventHotKeyRef?
-        let status = RegisterEventHotKey(binding.code, binding.modifiers, id, GetApplicationEventTarget(), 0, &ref)
+        let status = RegisterEventHotKey(binding.code, binding.modifiers, id, GetEventDispatcherTarget(),
+                                        OptionBits(kEventHotKeyExclusive), &ref)
         if status == noErr, let ref {
             references[shortcut] = ref
             return true
         }
+        Self.log.error("Registration failed for shortcut \(shortcut.rawValue), OSStatus \(status)")
         if let fallback { _ = register(fallback, for: shortcut) }
         return false
     }

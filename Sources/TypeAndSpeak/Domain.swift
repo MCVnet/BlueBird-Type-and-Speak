@@ -214,7 +214,12 @@ enum ActionError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .permission: String(localized: "Erlaube Type & Speak den Zugriff unter Bedienungshilfen.")
+        case .permission:
+            if #available(macOS 27.3, *) {
+                String(localized: "Erlaube Type & Speak den Zugriff auf diese Quell-App unter Datenschutz & Sicherheit. Wiederhole anschließend den Kurzbefehl.")
+            } else {
+                String(localized: "Erlaube Type & Speak den Zugriff unter Bedienungshilfen.")
+            }
         case .protected: String(localized: "Dieses Eingabefeld ist geschützt oder lässt sich nicht sicher prüfen.")
         case .selection: String(localized: "Markiere zuerst Text in der aktiven App.")
         case .target: String(localized: "Die ursprüngliche Auswahl ist nicht mehr sicher erreichbar.")

@@ -24,13 +24,13 @@ Mit `Tools/benchmark.sh /absoluter/Pfad/llama-server /absoluter/Pfad/modell.gguf
 
 ## Mac-Integration
 
-Die startbare App wurde auf dem Mac geöffnet. Der erste Start zeigte die fehlende Bedienungshilfen-Freigabe an. Das Standardmodell wurde über die Modellverwaltung geladen und per SHA-256 geprüft. Der macOS-Dialog für die Freigabe einzelner Test-Apps wartet auf Bestätigung am entsperrten Mac.
+Die startbare App wurde auf dem Mac geöffnet. Der erste Start zeigte die fehlende Bedienungshilfen-Freigabe an. Das Standardmodell wurde über die Modellverwaltung geladen und per SHA-256 geprüft. Auf macOS 27.3.1 ist der Zugriff auf vier Quell-Apps auf „Erst fragen“ eingestellt. Der erste Build erhielt den globalen Kurzbefehl nicht zuverlässig. Die Registrierung über den Carbon Event Dispatcher wurde anschließend mit einem physischen Kurzbefehl in TextEdit geprüft.
 
 | Quell-App | Live-Abnahme |
 | --- | --- |
-| TextEdit | Synthetischen Text eingegeben und markiert. Ersetzen, Vorschau und Clipboard-Fallback stehen noch aus. |
-| Apple Mail | Noch offen. |
-| Google Chrome | Noch offen. Eine lokale Testseite mit Textfeld und Passwortfeld ist vorbereitet. |
+| TextEdit | Korrigieren mit physischem Kurzbefehl bestätigt. Der korrigierte Text stand im selben Dokument und der Verlauf meldete „Ersetzt“. |
+| Apple Mail | Synthetischer Text in einem ungesendeten Entwurf ohne Empfänger markiert. Verarbeitung ausstehend. |
+| Google Chrome | Lokales HTML-Textfeld markiert und die reguläre Textaktion aus dem Abnahme-Build ausgelöst. macOS verweigerte den Zugriff. Ersetzen und Passwortfeldprüfung stehen noch aus. |
 | Microsoft Word | Noch offen. |
 
 App-Wechsel während einer laufenden Aktion, Verlaufssuche und Löschfunktionen in der Oberfläche, Anmeldestart, Tastaturbedienung sowie die Anzeige in Hell- und Dunkelmodus stehen für die Live-Abnahme noch an. Die automatisierten Speicher- und Clipboard-Tests decken das lokale Verhalten unabhängig von einer konkreten Quell-App ab.

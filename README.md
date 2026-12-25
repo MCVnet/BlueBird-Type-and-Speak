@@ -7,7 +7,7 @@ Type & Speak korrigiert, überarbeitet und übersetzt markierten Text in deiner 
 ## Einrichten
 
 1. Zieh **Type & Speak.app** aus dem DMG in deinen Programme-Ordner und starte sie.
-2. Öffne in der App **Einrichtung → Datenschutz-Einstellungen öffnen**. Ab macOS 27.3 findest du die Freigabe unter **Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps**. Füge **Type & Speak** mit **+** hinzu und wähle **Apps**, um deine Quell-Apps einzeln freizugeben. Auf älteren macOS-Versionen findest du sie unter **Bedienungshilfen**.
+2. Öffne in der App **Einrichtung → Datenschutz-Einstellungen öffnen**. Ab macOS 27.3 findest du die Freigabe unter **Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps**. Füge **Type & Speak** mit **+** hinzu und wähle **Apps**, um deine Quell-Apps einzeln freizugeben. Wenn für eine Quell-App **Erst fragen** eingestellt ist, bestätige den macOS-Dialog beim ersten Zugriff und wiederhole den Kurzbefehl. Auf älteren macOS-Versionen findest du die Freigabe unter **Bedienungshilfen**.
 3. Öffne **Lokales Modell** und starte den Download von Qwen3.5 4B Q4_K_M (3,01 GB). Du kannst dort auch eine vorhandene GGUF-Datei von deinem Mac auswählen.
 4. Markiere einen Text in einer freigegebenen App und drücke einen Kurzbefehl. In der Vorschau kannst du den Text übernehmen, kopieren oder die Aktion abbrechen. Die Sprechblase in der Menüleiste öffnet den Verlauf und die Einstellungen.
 
