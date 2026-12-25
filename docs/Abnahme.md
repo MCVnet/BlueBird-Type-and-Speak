@@ -29,11 +29,15 @@ Die startbare App wurde auf dem Mac geöffnet. Der erste Start zeigte die fehlen
 | Quell-App | Live-Abnahme |
 | --- | --- |
 | TextEdit | Korrigieren mit physischem Kurzbefehl bestätigt. Der korrigierte Text stand im selben Dokument und der Verlauf meldete „Ersetzt“. |
-| Apple Mail | Synthetischer Text in einem ungesendeten Entwurf ohne Empfänger markiert. Verarbeitung ausstehend. |
-| Google Chrome | Lokales HTML-Textfeld markiert und die reguläre Textaktion aus dem Abnahme-Build ausgelöst. macOS verweigerte den Zugriff. Ersetzen und Passwortfeldprüfung stehen noch aus. |
-| Microsoft Word | Noch offen. |
+| Apple Mail | Kopier-Fallback liest die Auswahl im Nachrichtentext. Die Vorschau liefert das Ergebnis mit „Kopieren“. Das manuelle Einfügen in den Entwurf ohne Empfänger wurde bestätigt. |
+| Google Chrome | Lokales HTML-Textfeld gelesen, korrigierte Ausgabe in der Vorschau angezeigt und über „Übernehmen“ im selben Formularfeld ersetzt. Die Textaktion in einem separaten Passwort-Testfeld wurde abgewiesen. |
+| Microsoft Word | Die Auswahl aus dem Word-Dokument erschien korrigiert in der Vorschau mit „Kopieren“. Manuelles Einfügen im gleichen Dokument wurde bestätigt. |
 
-App-Wechsel während einer laufenden Aktion, Verlaufssuche und Löschfunktionen in der Oberfläche, Anmeldestart, Tastaturbedienung sowie die Anzeige in Hell- und Dunkelmodus stehen für die Live-Abnahme noch an. Die automatisierten Speicher- und Clipboard-Tests decken das lokale Verhalten unabhängig von einer konkreten Quell-App ab.
+Bei der Live-Abnahme verweigerte macOS den Zugriff zunächst für mehrere Ziel-Apps. Die App schrieb den Fehlerstatus in den Verlauf. Nach erfolgreicher temporärer Freigabe funktionierten die dokumentierten Abläufe. Der physische Kurzbefehl wurde in TextEdit geprüft. Die anderen Quell-App-Proben lösten die reguläre Textaktion über einen separaten lokalen Test-Build aus.
+
+Ein Abbruch während der Chrome-Verarbeitung erschien als „Abgebrochen“. Bei aktivem direktem Ersetzen führte der Wechsel von Chrome zu TextEdit während der Inferenz zur Vorschau mit deaktiviertem Übernehmen. Beide Eingabefelder blieben unverändert. Die Verlaufssuche filterte TextEdit-Einträge. Ein eigenes Stilbeispiel ließ sich in der Oberfläche erfassen, lokal auswerten und zusammen mit dem erstellten Profil wieder löschen. Einrichtung und Modellverwaltung wurden in heller bzw. dunkler Darstellung visuell geprüft.
+
+Die automatisierten Speicher- und Clipboard-Tests decken die Speicherung von Verlaufsmetadaten und das Wiederherstellen der Zwischenablage unabhängig von der Quell-App ab. Ein vollständiger Ab- und Anmeldezyklus zur Prüfung des optionalen Anmeldestarts wurde nicht ausgeführt.
 
 ## Installationspaket
 

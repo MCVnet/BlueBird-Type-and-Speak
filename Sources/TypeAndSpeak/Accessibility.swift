@@ -67,15 +67,19 @@ struct SelectionSnapshot {
             let copied = try await Clipboard.copy(pid)
             selected = copied.text
             if richText == nil { richText = copied.rich }
-            guard isFront(pid), let current = try? focused(pid), CFEqual(current.0, window), CFEqual(current.1, field),
-                  let currentRange = selectedRange(current.1),
-                  range.map({ sameRange($0, currentRange) }) ?? true,
-                  value == (attribute(current.1, kAXValueAttribute) as String?) else {
-                // Some read-only views expose text solely through Copy. They can still show a result.
-                guard !isEditable(field), isFront(pid), let same = try? focused(pid),
-                      CFEqual(same.0, window), CFEqual(same.1, field) else { throw ActionError.target }
-                return try snapshot(pid, app, window, field, nil, nil, selected, richText)
+            guard isFront(pid), let current = try? focused(pid), CFEqual(current.0, window), CFEqual(current.1, field) else {
+                throw ActionError.target
             }
+            if let range {
+                guard let currentRange = selectedRange(current.1), sameRange(range, currentRange) else {
+                    throw ActionError.target
+                }
+            }
+            if let value {
+                guard value == (attribute(current.1, kAXValueAttribute) as String?) else { throw ActionError.target }
+            }
+            // Web editors can implement Copy without exposing a range or value.
+            // When either is missing the result can be previewed, but not inserted.
         }
         return try snapshot(pid, app, window, field, range, value, selected, richText)
     }
