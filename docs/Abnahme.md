@@ -24,4 +24,19 @@ Mit `Tools/benchmark.sh /absoluter/Pfad/llama-server /absoluter/Pfad/modell.gguf
 
 ## Mac-Integration
 
-Die startbare App wurde auf dem Mac geöffnet. Der erste Start zeigte die fehlende Bedienungshilfen-Freigabe an. Das Standardmodell wurde über die Modellverwaltung geladen und per SHA-256 geprüft. Die Ende-zu-Ende-Abnahme der Quell-Apps wird getrennt von den Modellmessungen protokolliert.
+Die startbare App wurde auf dem Mac geöffnet. Der erste Start zeigte die fehlende Bedienungshilfen-Freigabe an. Das Standardmodell wurde über die Modellverwaltung geladen und per SHA-256 geprüft. Der macOS-Dialog für die Freigabe einzelner Test-Apps wartet auf Bestätigung am entsperrten Mac.
+
+| Quell-App | Live-Abnahme |
+| --- | --- |
+| TextEdit | Synthetischen Text eingegeben und markiert. Ersetzen, Vorschau und Clipboard-Fallback stehen noch aus. |
+| Apple Mail | Noch offen. |
+| Google Chrome | Noch offen. Eine lokale Testseite mit Textfeld und Passwortfeld ist vorbereitet. |
+| Microsoft Word | Noch offen. |
+
+App-Wechsel während einer laufenden Aktion, Verlaufssuche und Löschfunktionen in der Oberfläche, Anmeldestart, Tastaturbedienung sowie die Anzeige in Hell- und Dunkelmodus stehen für die Live-Abnahme noch an. Die automatisierten Speicher- und Clipboard-Tests decken das lokale Verhalten unabhängig von einer konkreten Quell-App ab.
+
+## Installationspaket
+
+Die App und das DMG wurden mit Developer ID signiert und von Apple notarisiert. Die App aus dem schreibgeschützt eingehängten DMG bestand die Gatekeeper-Prüfung. Das DMG bestand die Integritätsprüfung und seine SHA-256-Prüfung.
+
+Die eingebettete Laufzeit erkannte die Metal-GPU des Apple M6. Mit dem Standardmodell in der Loopback-Sandbox absolvierte die eingebettete Laufzeit 12 Testfälle inklusive 24 Absätzen, wörtlichem Zitat und einem separaten Abbruch. Die Wiederholungsmessung ergab 2,32 s für die erste Anfrage, 0,84 s für die warme Folgeanfrage und 25,32 s für 24 Absätze.
