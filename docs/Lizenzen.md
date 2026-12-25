@@ -1,0 +1,5 @@
+# Drittanbieter-Lizenzen
+
+- **llama.cpp b13710** wird in der startbaren App mitgeliefert. Die Lizenzdatei liegt unter `Contents/Resources/llama.cpp-LICENSE.txt`. [MIT-Lizenz der verwendeten Version](https://github.com/ggml-org/llama.cpp/blob/b13710/LICENSE)
+- **Qwen3.5 4B Q4_K_M** wird erst auf deinen Wunsch als GGUF geladen. Qwen weist Apache 2.0 für das Basismodell aus. Der von bartowski veröffentlichte GGUF-Stand ist ebenfalls als Apache 2.0 gekennzeichnet. Die Lizenz erlaubt Weitergabe, wenn unter anderem Lizenztext und Lizenzhinweise mitgegeben und Änderungen gekennzeichnet werden. Die App und ihr DMG enthalten keine Modellgewichte. [Qwen-Modellkarte](https://huggingface.co/Qwen/Qwen3.5-4B) · [verwendeter GGUF-Stand](https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF/tree/4168f45a16a1290d65a4ec0fa312ae917a4c15d6) · [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- Für den lokalen Vergleich wurden auch Qwen2.5 1.5B Q4_K_M und Qwen3 1.7B Q8_0 verwendet. [Qwen2.5 GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · [Qwen3 GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF)
