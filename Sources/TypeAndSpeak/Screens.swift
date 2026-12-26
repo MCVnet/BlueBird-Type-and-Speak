@@ -86,7 +86,7 @@ struct MainScreen: View {
 
     private var setup: some View {
         Group {
-            Section("Type & Speak einrichten") {
+            Section("Bluebird Type & Speak einrichten") {
                 Text("Markiere Text in deiner Mac-App. Verwende einen Kurzbefehl zum Korrigieren, Überarbeiten oder Übersetzen.")
                 LabeledContent("Bedienungshilfen") {
                     Label(controller.trusted ? "Erlaubt" : "Erlaubnis fehlt",
@@ -94,10 +94,10 @@ struct MainScreen: View {
                 }
                 Button("Datenschutz-Einstellungen öffnen") { controller.askForAccessibility() }
                 if #available(macOS 27.3, *) {
-                    Text("Öffne „Umgehen von Schutzfunktionen für System und Apps“. Füge Type & Speak über + hinzu. Wähle anschließend „Apps“ und erlaube den Zugriff für deine Quell-Apps.")
+                    Text("Öffne „Umgehen von Schutzfunktionen für System und Apps“. Füge Bluebird Type & Speak über + hinzu. Wähle anschließend „Apps“ und erlaube den Zugriff für deine Quell-Apps.")
                         .foregroundStyle(.secondary)
                 } else if !controller.trusted {
-                    Text("Erlaube den Zugriff unter „Bedienungshilfen“, damit Type & Speak markierten Text lesen und an derselben Stelle ersetzen kann.")
+                    Text("Erlaube den Zugriff unter „Bedienungshilfen“, damit Bluebird Type & Speak markierten Text lesen und an derselben Stelle ersetzen kann.")
                         .foregroundStyle(.secondary)
                 }
                 LabeledContent("Lokales Modell") {
@@ -116,7 +116,7 @@ struct MainScreen: View {
                 }
             }
             Section("Menüleiste") {
-                Text("Öffne Type & Speak über die Sprechblase in der Menüleiste. Die Kurzbefehle funktionieren auch bei geschlossenem Fenster.")
+                Text("Öffne Bluebird Type & Speak über die Sprechblase in der Menüleiste. Das Fensterschließen beendet die App nicht. Über das Symbol im Dock kannst du das Fenster wieder öffnen.")
                 Toggle("Bei der Anmeldung starten", isOn: Binding(
                     get: { controller.loginStatus == .enabled || controller.loginStatus == .requiresApproval },
                     set: { controller.setLogin($0) }))
@@ -166,7 +166,7 @@ struct MainScreen: View {
                         }
                     ))
                 }
-                Text("Bei geänderter Auswahl oder in einem schreibgeschützten Feld öffnet Type & Speak die Vorschau.")
+                Text("Bei geänderter Auswahl oder in einem schreibgeschützten Feld öffnet Bluebird Type & Speak die Vorschau.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -178,7 +178,7 @@ struct MainScreen: View {
                 Picker("Schreibstil", selection: $controller.configuration.style) {
                     ForEach(WritingStyle.allCases) { Text($0.title).tag($0) }
                 }
-                Text("Type & Speak verwendet bei direkter Ansprache in allen Stilen die Du-Form.")
+                Text("Bluebird Type & Speak verwendet bei direkter Ansprache in allen Stilen die Du-Form.")
                     .foregroundStyle(.secondary)
             }
             Section("Eigenes Stilprofil") {
@@ -227,7 +227,7 @@ struct MainScreen: View {
             Picker("Zielsprache für den Kurzbefehl", selection: $controller.configuration.lastLanguage) {
                 ForEach(TargetLanguage.allCases) { Text($0.title).tag($0) }
             }
-            Text("Type & Speak erkennt die Ausgangssprache automatisch. Wähle im Aktionsmenü eine andere Zielsprache. Sie gilt danach auch für den Kurzbefehl.")
+            Text("Bluebird Type & Speak erkennt die Ausgangssprache automatisch. Wähle im Aktionsmenü eine andere Zielsprache. Sie gilt danach auch für den Kurzbefehl.")
                 .foregroundStyle(.secondary)
         }
     }
@@ -276,7 +276,7 @@ struct MainScreen: View {
             Toggle("Originaltext und Ergebnis im Verlauf speichern", isOn: Binding(
                 get: { controller.configuration.saveTexts },
                 set: { controller.setSaveTexts($0) }))
-            Text("Wenn du diese Option ausschaltest, entfernt Type & Speak auch die gespeicherten Texte aus bisherigen Einträgen.")
+            Text("Wenn du diese Option ausschaltest, entfernt Bluebird Type & Speak auch die gespeicherten Texte aus bisherigen Einträgen.")
                 .foregroundStyle(.secondary)
             Picker("Verlauf aufbewahren", selection: Binding(
                 get: { controller.configuration.retentionDays },

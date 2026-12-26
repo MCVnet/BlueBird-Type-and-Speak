@@ -24,6 +24,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         if let controller { controller.showWindow(controller.page) }
         return true
     }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 }
 
 @main
@@ -31,7 +33,7 @@ struct TypeAndSpeak {
     @MainActor static func main() {
         let delegate = AppDelegate()
         let app = NSApplication.shared
-        app.setActivationPolicy(.accessory)
+        app.setActivationPolicy(.regular)
         app.delegate = delegate
         withExtendedLifetime(delegate) { app.run() }
     }

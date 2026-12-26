@@ -7,7 +7,7 @@ if [[ $(uname -m) != arm64 ]]; then
     exit 1
 fi
 
-app="$PWD/dist/Type & Speak.app"
+app="$PWD/dist/Bluebird Type & Speak.app"
 workspace="$PWD/.build/local"
 mkdir -p "$workspace" dist
 export CLANG_MODULE_CACHE_PATH="$workspace/clang"
@@ -26,7 +26,7 @@ swift -module-cache-path "$CLANG_MODULE_CACHE_PATH" Tools/DrawIcon.swift "$works
 
 staging=$(mktemp -d "$workspace/bundle.XXXXXX")
 trap 'rm -rf "$staging"' EXIT
-bundle="$staging/Type & Speak.app"
+bundle="$staging/Bluebird Type & Speak.app"
 mkdir -p "$bundle/Contents/"{MacOS,Resources,Frameworks}
 cp "$workspace/TypeAndSpeak" "$bundle/Contents/MacOS/"
 cp Resources/Info.plist "$bundle/Contents/"

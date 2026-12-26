@@ -3,18 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>de</string>
-  <key>CFBundleDisplayName</key><string>Type &amp; Speak</string>
+  <key>CFBundleDisplayName</key><string>Bluebird Type &amp; Speak</string>
   <key>CFBundleExecutable</key><string>TypeAndSpeak</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundleIdentifier</key><string>de.mcvnet.bluebird.typeandspeak</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleName</key><string>Type &amp; Speak</string>
+  <key>CFBundleName</key><string>Bluebird Type &amp; Speak</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.2</string>
-  <key>CFBundleVersion</key><string>3</string>
+  <key>CFBundleShortVersionString</key><string>0.1.3</string>
+  <key>CFBundleVersion</key><string>4</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
-  <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSLocalNetworkUsageDescription</key><string>Type &amp; Speak verbindet sich über die Loopback-Adresse mit seiner lokalen Modelllaufzeit auf diesem Mac.</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Bluebird Type &amp; Speak verbindet sich über die Loopback-Adresse mit seiner lokalen Modelllaufzeit auf diesem Mac.</string>
 </dict>
 </plist>

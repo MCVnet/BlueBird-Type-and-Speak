@@ -110,7 +110,7 @@ final class Controller: NSObject, NSWindowDelegate {
             let window = NSWindow(contentRect: frame,
                                   styleMask: [.titled, .closable, .miniaturizable, .resizable],
                                   backing: .buffered, defer: false)
-            window.title = "Type & Speak"
+            window.title = "Bluebird Type & Speak"
             window.minSize = .init(width: 710, height: 480)
             window.isReleasedWhenClosed = false
             window.delegate = self
@@ -171,7 +171,7 @@ final class Controller: NSObject, NSWindowDelegate {
 
     func setBinding(_ binding: KeyBinding?, _ shortcut: ShortcutAction) {
         if let binding, configuration.bindings.contains(where: { $0.key != shortcut && $0.value == binding }) {
-            settingsMessage = String(localized: "Dieser Kurzbefehl ist bereits in Type & Speak belegt.")
+            settingsMessage = String(localized: "Dieser Kurzbefehl ist bereits in Bluebird Type & Speak belegt.")
             return
         }
         guard hotkeys.register(binding, for: shortcut, fallback: configuration.bindings[shortcut]) else {
@@ -318,10 +318,10 @@ final class Controller: NSObject, NSWindowDelegate {
     private func setStatus() {
         let busy = work != nil
         status.button?.image = busy
-            ? NSImage(systemSymbolName: "ellipsis.circle", accessibilityDescription: "Type & Speak")
-            : Bundle.main.image(forResource: "MenuIcon") ?? NSImage(systemSymbolName: "text.bubble", accessibilityDescription: "Type & Speak")
+            ? NSImage(systemSymbolName: "ellipsis.circle", accessibilityDescription: "Bluebird Type & Speak")
+            : Bundle.main.image(forResource: "MenuIcon") ?? NSImage(systemSymbolName: "text.bubble", accessibilityDescription: "Bluebird Type & Speak")
         status.button?.image?.isTemplate = true
-        status.button?.toolTip = busy ? String(localized: "Type & Speak verarbeitet lokal …") : "Type & Speak"
+        status.button?.toolTip = busy ? String(localized: "Bluebird Type & Speak verarbeitet lokal …") : "Bluebird Type & Speak"
     }
 
     private func handle(_ shortcut: ShortcutAction) {
@@ -369,7 +369,7 @@ final class Controller: NSObject, NSWindowDelegate {
         menu.addItem(ActionMenuItem(String(localized: "Verlauf öffnen")) { [weak self] in self?.showWindow(.history) })
         menu.addItem(ActionMenuItem(String(localized: "Einstellungen öffnen"), key: ",") { [weak self] in self?.showWindow(.setup) })
         menu.addItem(.separator())
-        menu.addItem(ActionMenuItem(String(localized: "Type & Speak beenden"), key: "q") { NSApp.terminate(nil) })
+        menu.addItem(ActionMenuItem(String(localized: "Bluebird Type & Speak beenden"), key: "q") { NSApp.terminate(nil) })
         if let button = status.button {
             menu.popUp(positioning: nil, at: NSPoint(x: 0, y: button.bounds.maxY), in: button)
         }
